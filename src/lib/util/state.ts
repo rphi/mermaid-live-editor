@@ -3,7 +3,6 @@ import type { ErrorHash, MarkerData, State, ValidatedState } from '$/types';
 import { debounce } from 'lodash-es';
 import type { MermaidConfig } from 'mermaid';
 import { derived, get, writable, type Readable } from 'svelte/store';
-import { env } from './env';
 import {
   extractErrorLineText,
   findMostRelevantLineNumber,
@@ -11,7 +10,7 @@ import {
 } from './errorHandling';
 import { parse } from './mermaid';
 import { localStorage, persist } from './persist';
-import { deserializeState, pakoSerde, serializeState } from './serde';
+import { deserializeState, serializeState } from './serde';
 import { errorDebug, formatJSON, MCBaseURL } from './util';
 
 export const defaultState: State = {
@@ -129,14 +128,10 @@ export const stateStore: Readable<ValidatedState> = derived(
   currentState
 );
 
-export const urlsStore = derived([stateStore], ([{ code, serialized }]) => {
-  const { krokiRendererUrl, rendererUrl } = env;
-  const png = rendererUrl ? `${rendererUrl}/img/${serialized}?type=png` : '';
+export const urlsStore = derived([stateStore], ([{ serialized }]) => {
+  const editorUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}#${serialized}`;
   return {
-    kroki: krokiRendererUrl ? `${krokiRendererUrl}/mermaid/svg/${pakoSerde.serialize(code)}` : '',
-    mdCode: png
-      ? `[![](${png})](${window.location.protocol}//${window.location.host}${window.location.pathname}#${serialized})`
-      : '',
+    mdCode: `[Mermaid Diagram](${editorUrl})`,
     mermaidChart: ({
       medium
     }: {
@@ -154,8 +149,6 @@ export const urlsStore = derived([stateStore], ([{ code, serialized }]) => {
       };
     },
     new: `${window.location.protocol}//${window.location.host}${window.location.pathname}#${serializeState(defaultState)}`,
-    png,
-    svg: rendererUrl ? `${rendererUrl}/svg/${serialized}` : '',
     view: `/view#${serialized}`
   };
 });

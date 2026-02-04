@@ -37,8 +37,8 @@
     </p>
     <ExternalLinkWrapper domain="example.com" isVisible>
       <p class="text-left">
-        External services (PNG/SVG/Kroki exports, "Save to Mermaid Chart", "Repair with AI", etc)
-        will share your diagram with those 3rd parties, and are highlighted in the UI on hover.
+        External services ("Save to Mermaid Chart", "Repair with AI", etc) will share your diagram
+        with those 3rd parties, and are highlighted in the UI on hover.
       </p>
     </ExternalLinkWrapper>
   </Dialog.Content>
